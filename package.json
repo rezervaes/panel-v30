@@ -1,0 +1,53 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@preline/combobox": "^5.0.0",
+        "@preline/copy-markup": "^5.0.0",
+        "@preline/datepicker": "^5.0.0",
+        "@preline/dropdown": "^5.0.0",
+        "@preline/file-upload": "^5.0.0",
+        "@preline/input-number": "^5.0.0",
+        "@preline/overlay": "^5.0.0",
+        "@preline/pin-input": "^5.0.0",
+        "@preline/range-slider": "^5.0.0",
+        "@preline/scroll-nav": "^5.0.0",
+        "@preline/scrollspy": "^5.0.0",
+        "@preline/select": "^5.0.0",
+        "@preline/stepper": "^5.0.0",
+        "@preline/strong-password": "^5.0.0",
+        "@preline/tabs": "^5.0.0",
+        "@preline/textarea-auto-height": "^5.0.0",
+        "@preline/toggle-count": "^5.0.0",
+        "@preline/toggle-password": "^5.0.0",
+        "@preline/tooltip": "^5.0.0",
+        "@tailwindcss/forms": "^0.5.11",
+        "@tailwindplus/elements": "^1.0.22",
+        "@tiptap/core": "^3.32.0",
+        "@tiptap/starter-kit": "^3.32.0",
+        "axios": "^1.19.0",
+        "clipboard": "^2.0.11",
+        "dropzone": "^6.0.0-beta.2",
+        "jquery": "^4.0.0",
+        "lodash": "^4.18.1",
+        "nouislider": "^15.8.1",
+        "preline": "^4.2.0",
+        "sortablejs": "^1.15.7",
+        "vanilla-calendar-pro": "^3.3.1"
+    }
+}
