@@ -18,10 +18,10 @@ export default defineConfig({
     ],
     server: {
         host: '0.0.0.0',
-        port: 5185,
+        port: 5186,
         hmr: {
-            host: '192.168.1.52',
-            port: 5185,
+            host: '192.168.1.30',
+            port: 5186,
         },
         watch: {
             ignored: ['**/storage/framework/views/**', '**/app/Http/Controllers/**', '**/app/Models/**'],

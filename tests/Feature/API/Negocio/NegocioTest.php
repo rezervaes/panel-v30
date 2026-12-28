@@ -176,8 +176,12 @@ class NegocioTest extends TestCase
         $datos = ['nombre' => 'Corte', 'duracion' => '30', 'precio' => '15.50'];
         $this->actingAs($this->usuario('otro@example.com'))->postJson($url, $datos)->assertNotFound();
         $this->actingAs($usuario)->postJson($url, $datos + ['negocio_id' => 999])
-            ->assertCreated()->assertJsonPath('data.negocio_id', $negocio->id);
+            ->assertCreated();
         $this->assertSame('Corte', $negocio->servicios()->sole()->nombre);
+        $this->postJson('/api/v1/servicio', $datos + ['negocio' => $negocio->uuid])->assertCreated();
+        $this->postJson('/api/v1/servicio', $datos)->assertJsonValidationErrors('negocio');
+        $this->postJson('/api/v1/servicio', $datos + ['negocio' => 'incorrecto'])->assertJsonValidationErrors('negocio');
+        $this->postJson('/api/v1/servicio?negocio=00000000-0000-4000-8000-000000000000', $datos)->assertNotFound();
         $this->withoutVite()->get(route('single.negocio', $negocio))->assertOk()->assertSee($url)->assertSeeText('Corte');
     }
 }

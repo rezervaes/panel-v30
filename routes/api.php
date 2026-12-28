@@ -41,14 +41,10 @@ Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
     ->whereUuid('negocio')
     ->name('api.negocio.kyc.store');
 
-    # Servicios (Negocio)
-    Route::post('negocio/{negocio:uuid}/servicios', [ApiServicio::class, 'store'])
-    ->whereUuid('negocio')
-    ->name('api.servicio.store');
-
     # Servicio (show)
     Route::apiResource('servicio', ApiServicio::class)
-    ->scoped(['servicio' => 'uuid'])
-    ->names('api.servicio');
+        ->middlewareFor('store', \App\Http\Middleware\BindServicioNegocio::class)
+        ->scoped(['servicio' => 'uuid', 'negocio' => 'uuid'])
+        ->names('api.servicio');
 });
 

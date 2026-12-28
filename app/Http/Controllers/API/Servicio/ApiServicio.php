@@ -24,6 +24,31 @@ class ApiServicio extends Controller
         ]);
     }
 
+    public function store(Request $request, Negocio $negocio)
+    {
+        $datos = $request->validate([
+            'nombre' => ['required', 'string', 'max:255'],
+            'precio' => ['required', 'numeric', 'between:1,99999', 'decimal:0,2'],
+            'duracion' => ['required', 'integer', 'between:1,2147483647'],
+            'descripcion' => ['nullable', 'string', 'max:255'],
+            'icono' => ['nullable', 'image', 'mimes:jpg,png,jpeg', 'max:6000'],
+            'banner' => ['nullable', 'image', 'mimes:jpg,png,jpeg', 'max:6000'],
+        ]);
+
+        foreach (['icono', 'banner'] as $campo) {
+            if ($request->hasFile($campo)) {
+                $datos[$campo] = $request->file($campo)->store("servicio/icon/", 'public');
+            }
+        }
+
+        $datos['negocio_id'] = $negocio->id;
+        $datos['descripcion'] = $datos['descripcion'] ?? '';
+        
+        Servicio::create($datos);
+
+        return response()->json(['msg' => 'Servicio actualizado correctamente'], 201);
+    }
+
     public function update(Request $request, Servicio $servicio): JsonResponse
     {
         abort_unless($servicio->negocio?->usuario_id == $request->user()->id, 404, 'Servicio no encontrado.');

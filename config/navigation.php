@@ -9,7 +9,7 @@ return [
         ],
         [
             'label' => 'Negocios',
-            'icon' => 'heroicon-s-x-mark',
+            'icon' => 'heroicon-s-briefcase',
             'route' => 'panel.negocios',
         ],
         [
