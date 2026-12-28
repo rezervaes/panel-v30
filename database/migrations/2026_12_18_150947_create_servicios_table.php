@@ -39,6 +39,22 @@ return new class extends Migration
             #
             $table->timestamps();
         });
+
+        Schema::create('ser_reservas', function (Blueprint $table) {
+            $table->id();
+            $table->uuid();
+            #
+            $table->foreignId('negocio_id')->constrained('negocios');
+            $table->enum('estado', ['confirmado','pendiente','cancelado'])->default('pendiente');
+            $table->json('cliente')->nullable();
+            $table->json('servicio')->nullable();
+            #
+            $table->timestamp('inicio');
+            $table->timestamp('fin');
+            $table->decimal('monto', places:2, total:10)->default(0);
+            #
+            $table->timestamps();
+        });
     }
 
     /**
@@ -46,6 +62,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('ser_reservas');
         Schema::dropIfExists('ser_config');
         Schema::dropIfExists('servicios');
     }

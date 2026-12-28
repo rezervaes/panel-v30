@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Negocio;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Negocio\NegocioRequest;
 use App\Models\Negocios\Negocio as ModeloNegocio;
+use App\Models\Negocios\Negocio;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -108,5 +109,15 @@ class ApiNegocio extends Controller
         }
 
         return $query->firstOrFail();
+    }
+
+    public function reservas(Negocio $negocio, Request $request)
+    {
+        abort_if(!$negocio, 'No se ha encontrado', 404);
+
+        // Reservas
+        return response()->json([
+            'reservas' => $negocio->reservas,
+        ]);
     }
 }

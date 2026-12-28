@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PanelViewController extends Controller
 {
@@ -13,7 +14,8 @@ class PanelViewController extends Controller
 
     public function calendario()
     {
-        return view('panel.pantallas.calendario.calendario');
+        $negocios = Auth::user()->negocios;
+        return view('panel.pantallas.calendario.calendario', compact('negocios'));
     }
 
     public function negocios()

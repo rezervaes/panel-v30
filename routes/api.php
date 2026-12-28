@@ -31,6 +31,11 @@ Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
     ->whereUuid('negocio')
     ->name('api.negocio.horarios.store');
 
+    # Horarios
+    Route::get('negocio/{negocio}/reservas', [ApiNegocio::class, 'reservas'])
+        ->whereUuid('negocio')
+        ->name('api.negocio.reservas');
+
     # Negocios
     Route::apiResource('negocio', ApiNegocio::class)
     ->whereUuid('negocio')
