@@ -26,10 +26,29 @@ Route::prefix('act')->middleware('web')->group(function () {
 });
 
 Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
-    Route::post('negocio/{negocio}/horarios', [ApiNegocio::class, 'crearHorario'])->whereUuid('negocio')->name('api.negocio.horarios.store');
-    Route::apiResource('negocio', ApiNegocio::class)->whereUuid('negocio')->names('api.negocio');
-    Route::post('negocio/{negocio:uuid}/servicios', [ApiServicio::class, 'store'])->whereUuid('negocio')->name('api.servicio.store');
-    Route::post('negocio/{negocio:uuid}/kyc', [ApiNegocioKyc::class, 'store'])->whereUuid('negocio')->name('api.negocio.kyc.store');
-    Route::apiResource('servicio', ApiServicio::class)->except('store')->names('api.servicio');
+    # Horarios
+    Route::post('negocio/{negocio}/horarios', [ApiNegocio::class, 'crearHorario'])
+    ->whereUuid('negocio')
+    ->name('api.negocio.horarios.store');
+
+    # Negocios
+    Route::apiResource('negocio', ApiNegocio::class)
+    ->whereUuid('negocio')
+    ->names('api.negocio');
+
+    # KYC (Negocio)
+    Route::post('negocio/{negocio:uuid}/kyc', [ApiNegocioKyc::class, 'store'])
+    ->whereUuid('negocio')
+    ->name('api.negocio.kyc.store');
+
+    # Servicios (Negocio)
+    Route::post('negocio/{negocio:uuid}/servicios', [ApiServicio::class, 'store'])
+    ->whereUuid('negocio')
+    ->name('api.servicio.store');
+
+    # Servicio (show)
+    Route::apiResource('servicio', ApiServicio::class)
+    ->scoped(['servicio' => 'uuid'])
+    ->names('api.servicio');
 });
 

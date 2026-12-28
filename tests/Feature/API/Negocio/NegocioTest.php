@@ -136,7 +136,12 @@ class NegocioTest extends TestCase
         $negocio = $usuario->negocios()->create(self::DATOS);
         $url = route('api.negocio.horarios.store', $negocio->uuid);
         $this->withoutVite()->actingAs($usuario)->get(route('single.negocio', $negocio))
-            ->assertOk()->assertSee('modal_crear_horario')->assertSee($url)->assertSeeText('Domingo');
+            ->assertOk()->assertSee($url)->assertSeeText('Domingo')
+            ->assertSee('id="modaltab"', false)
+            ->assertSee('id="modal_actualizar_negocio"', false)
+            ->assertSee('id="modal_crear_servicio"', false)
+            ->assertSee('id="modal_crear_horario"', false)
+            ->assertSee('id="modal_verificar_negocio"', false);
 
         $primera = $negocio->horarios()->create(['dia' => 'monday', 'inicio' => '09:00', 'fin' => '13:00']);
         $datos = ['dia' => 'monday', 'inicio' => '16:00', 'fin' => '19:00'];
@@ -145,6 +150,22 @@ class NegocioTest extends TestCase
         $this->postJson($url, ['fin' => '15:00'] + $datos)->assertJsonValidationErrors('fin');
         $this->actingAs($this->usuario('otro@example.com'))->postJson($url, $datos)->assertNotFound();
         $this->assertSame(2, $negocio->horarios()->count());
+    }
+
+    public function test_actualiza_servicio_por_uuid_solo_si_es_del_usuario(): void
+    {
+        $usuario = $this->usuario();
+        $servicio = $usuario->negocios()->create(self::DATOS)->servicios()->create([
+            'nombre' => 'Corte', 'descripcion' => '', 'duracion' => 30, 'precio' => '15.50',
+        ]);
+        $url = route('api.servicio.update', ['servicio' => $servicio->uuid]);
+        $this->actingAs($usuario)->getJson($url)->assertOk()->assertJsonStructure(['vista']);
+        $this->post($url, ['_method' => 'PUT', 'nombre' => 'Nuevo'])->assertSuccessful();
+        $this->assertSame('Nuevo', $servicio->fresh()->nombre);
+
+        $this->actingAs($this->usuario('otro@example.com'))->getJson($url)->assertNotFound();
+        $this->putJson($url, ['nombre' => 'Otro'])->assertNotFound();
+        $this->assertSame('Nuevo', $servicio->fresh()->nombre);
     }
 
     public function test_crea_servicio_solo_en_el_negocio_propio_de_la_ruta(): void

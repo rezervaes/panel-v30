@@ -123,9 +123,11 @@
 @endsection
 
 @section('modales')
+   <section id="modaltab"></section>
+
    @include('panel.single.negocio.modal.actualizar_negocio')
-   @include('panel.single.negocio.modal.horarios')
    @include('panel.single.negocio.modal.servicios')
+   @include('panel.single.negocio.modal.horarios')
    @include('panel.single.negocio.modal.verificar')
 @endsection
 

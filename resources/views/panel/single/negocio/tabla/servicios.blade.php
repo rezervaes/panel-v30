@@ -32,7 +32,7 @@
             <x-table.td>{{ number_format($servicio->precio, 2, ',', '.') }} EUR</x-table.td>
 
             <x-table.td class="text-end">
-               <x-buttons.button data-get data-servicio="{{ $servicio->uuid }}" size="xs" slim variant="link">
+               <x-buttons.button btnserpres data-get data-servicio="{{ $servicio->uuid }}" size="xs" slim variant="link">
                   Detalles
                </x-buttons.button>
             </x-table.td>
@@ -44,3 +44,26 @@
       @endforelse
    </tbody>
 </x-table>
+
+<script type="module">
+   $('button[data-servicio]').on('click', function() {
+      const id = $(this).data('servicio');
+      const botones = $('[btnserpres]');
+
+      ApiRequest.get('/api/v1/servicio/' + id, {
+         trigger: this,
+
+         before() {
+            botones.prop('disabled', true);
+         },
+
+         success(res) {
+            $('#modaltab').html(res.vista);
+         },
+
+         complete() {
+            botones.prop('disabled', false);
+         },
+      });
+   });
+</script>
