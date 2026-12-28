@@ -52,18 +52,9 @@
    @endif
 
    <div @class(['relative' => $isFloating])>
-      <input
-         @if ($fieldId) id="{{ $fieldId }}" @endif
-         @if ($name) name="{{ $name }}" @endif
-         type="{{ $type }}"
-         @if (!is_null($value)) value="{{ $value }}" @endif
-         @if ($isFloating) placeholder=" " @endif
-         @if ($disabled) disabled @endif
-         @if ($readonly) readonly @endif
-         @if ($required) required @endif
-         @if ($describedBy && ($helper || $errorMessage)) aria-describedby="{{ $describedBy }}" @endif
-         @if ($errorMessage) aria-invalid="true" @endif
-         data-form-control
+      <input @if ($fieldId) id="{{ $fieldId }}" @endif @if ($name) name="{{ $name }}" @endif type="{{ $type }}" @if (!is_null($value)) value="{{ $value }}" @endif
+         @if ($isFloating) placeholder=" " @endif @if ($disabled) disabled @endif @if ($readonly) readonly @endif @if ($required) required @endif
+         @if ($describedBy && ($helper || $errorMessage)) aria-describedby="{{ $describedBy }}" @endif @if ($errorMessage) aria-invalid="true" @endif data-form-control
          {{ $attributes->class([
              'peer block w-full border text-foreground placeholder:text-muted-foreground-1 disabled:pointer-events-none disabled:opacity-50',
              $sizes[$size] ?? $sizes['md'],

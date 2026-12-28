@@ -1,3 +1,4 @@
+import { lockFormButtons } from './request-buttons.js';
 import FormRequest from './form';
 import initArticlePicker, { updateArticleStock } from './article-picker';
 
@@ -59,6 +60,7 @@ export default function initOrderForms(scope = document) {
       submit.textContent = 'Creando pedido...';
       retry.textContent = 'Reintentando...';
       update();
+      const unlock = lockFormButtons(form);
       try {
         const response = await fetch(form.action, {
           method: 'POST', credentials: 'same-origin', body: submittedBody,
@@ -83,6 +85,7 @@ export default function initOrderForms(scope = document) {
       } catch {
         showResult('No se ha podido confirmar el resultado. Reintenta la solicitud para continuar con el mismo pedido.', null, true);
       } finally {
+        unlock();
         busy = false;
         form.removeAttribute('aria-busy');
         fields.disabled = form.hidden;

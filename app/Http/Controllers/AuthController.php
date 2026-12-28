@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Usuarios\Modulo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,11 @@ class AuthController extends Controller
 
         # -- Función
         $usuario = User::create($validacion);
+
+        # -- Crea la configuración de modulos
+        Modulo::create([
+            'usuario_id' => $usuario->id,
+        ]);
 
         # -- Respuesta
         return response()->json([

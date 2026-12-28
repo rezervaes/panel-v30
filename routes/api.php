@@ -1,8 +1,18 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\API\Negocio\ApiNegocio;
+use App\Http\Controllers\API\Negocio\KYC\ApiNegocioKyc;
+use App\Http\Controllers\API\Servicio\ApiServicio;
+use App\Http\Controllers\API\Webhook\ApiWebhookDidit;
+use App\Http\Controllers\API\Webhook\ApiWebhookStripe;
+use App\Http\Controllers\AuthController;
+
+Route::prefix('webhook')->group(function () {
+    Route::post('didit', [ApiWebhookDidit::class, 'didit'])->name('webhook.didit');
+    Route::post('stripe', ApiWebhookStripe::class)->name('webhook.stripe');
+});
 
 Route::prefix('auth')->middleware('web')->group(function () {
     Route::post('login', [AuthController::class, 'login'])->name('auth.login');
@@ -14,3 +24,12 @@ Route::prefix('act')->middleware('web')->group(function () {
     Route::post('usuario', [AuthController::class, 'act_usuario'])->name('auth.act.usuario');
     Route::post('pass', [AuthController::class, 'act_pass'])->name('auth.act.pass');
 });
+
+Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
+    Route::post('negocio/{negocio}/horarios', [ApiNegocio::class, 'crearHorario'])->whereUuid('negocio')->name('api.negocio.horarios.store');
+    Route::apiResource('negocio', ApiNegocio::class)->whereUuid('negocio')->names('api.negocio');
+    Route::post('negocio/{negocio:uuid}/servicios', [ApiServicio::class, 'store'])->whereUuid('negocio')->name('api.servicio.store');
+    Route::post('negocio/{negocio:uuid}/kyc', [ApiNegocioKyc::class, 'store'])->whereUuid('negocio')->name('api.negocio.kyc.store');
+    Route::apiResource('servicio', ApiServicio::class)->except('store')->names('api.servicio');
+});
+

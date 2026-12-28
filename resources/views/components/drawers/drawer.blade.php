@@ -32,12 +32,12 @@
       aria-labelledby="{{ $titleId }}"
       @if ($description) aria-describedby="{{ $descriptionId }}" @endif
       {{ $attributes->class('fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent') }}>
-      <el-dialog-backdrop class="absolute inset-0 bg-gray-500/50 transition-opacity duration-500 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+      <el-dialog-backdrop class="absolute inset-0 bg-gray-500/50 transition-opacity duration-400 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
 
       <div tabindex="0" class="absolute inset-0 pl-10 focus:outline-none sm:pl-16">
          <el-dialog-panel
             style="max-width: {{ $maxWidth }}"
-            class="lg:p-3 ml-auto block size-full transform transition duration-500 ease-in-out data-closed:translate-x-full sm:duration-700">
+            class="lg:p-3 ml-auto block size-full transform transition duration-400 ease-in-out data-closed:translate-x-full sm:duration-500">
             <div class="relative flex h-full flex-col overflow-hidden lg:rounded-3xl bg-white shadow-xl">
                <header class="shrink-0 px-4 py-6 sm:px-6">
                   <div class="flex items-start justify-between gap-4">

@@ -8,6 +8,11 @@ return [
             'route' => 'panel.inicio',
         ],
         [
+            'label' => 'Negocios',
+            'icon' => 'heroicon-s-x-mark',
+            'route' => 'panel.negocios',
+        ],
+        [
             'label' => 'Calendario',
             'icon' => 'heroicon-s-calendar',
             'route' => 'panel.calendario',
@@ -16,20 +21,37 @@ return [
 
     'sections' => [
         [
-            'label' => 'Pagos',
+            'label' => 'Módulos',
             'items' => [
-                // [
-                //     'label' => 'Lectores',
-                //     'icon' => 'heroicon-s-device-tablet',
-                //     'route' => 'panel_pos',
-                //     'nuevo' => true,
-                //     'available_from' => '2026-08-20',
-                //     'show_countdown' => false,
-                // ],
                 [
-                    'label' => 'Enlaces de pago',
-                    'icon' => 'heroicon-s-credit-card',
-                    'route' => 'panel.enlaces',
+                    'label' => 'Servicios',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.servicios',
+                ],
+                [
+                    'label' => 'Inscripciones',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.inscripciones',
+                ],
+                [
+                    'label' => 'Suscripciones',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.suscripciones',
+                ],
+                [
+                    'label' => 'Eventos',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.eventos',
+                ],
+                [
+                    'label' => 'Pagos',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.pagos',
+                ],
+                [
+                    'label' => 'Pedidos',
+                    'icon' => 'heroicon-s-x-mark',
+                    'route' => 'modulo.pedidos',
                 ],
             ],
         ],

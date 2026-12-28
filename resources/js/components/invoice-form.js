@@ -1,3 +1,4 @@
+import { lockFormButtons } from './request-buttons.js';
 import FormRequest from './form';
 import initArticlePicker, { updateArticleStock } from './article-picker';
 
@@ -81,6 +82,7 @@ export default function initInvoiceForms(scope = document) {
       const body = new FormData(form);
       body.set('modo', finalInvoice ? 'factura' : 'borrador');
       update();
+      const unlock = lockFormButtons(form);
       try {
         const response = await fetch(form.action, {
           method: 'POST',
@@ -132,6 +134,7 @@ export default function initInvoiceForms(scope = document) {
         showPreview(false);
         feedback.setGeneralError(error.message || 'No se ha podido generar la factura.');
       } finally {
+        unlock();
         busy = false;
         form.removeAttribute('aria-busy');
         submit.textContent = 'Previsualizar borrador';

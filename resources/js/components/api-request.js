@@ -1,3 +1,5 @@
+import { lockButton } from './request-buttons.js';
+
 const activeRequests = new Map();
 const debounceTimers = new Map();
 
@@ -59,7 +61,7 @@ class ApiRequest {
     }
 
     this.clearBanner(settings.errorBanner);
-    this.setLoading(trigger, true, settings.loadingText);
+    const unlock = lockButton(trigger, settings.loadingText);
 
     try {
       const request = this.buildRequest(method, url, settings.data, settings.headers, controller.signal);
@@ -87,7 +89,7 @@ class ApiRequest {
         activeRequests.delete(settings.key);
       }
 
-      this.setLoading(trigger, false, settings.loadingText);
+      unlock();
       settings.complete?.(context);
     }
 
@@ -181,21 +183,6 @@ class ApiRequest {
     if (!target) return null;
     if (target instanceof Element) return target;
     return document.querySelector(target);
-  }
-
-  static setLoading(trigger, loading, loadingText) {
-    if (!trigger) return;
-
-    trigger.disabled = loading;
-    trigger.setAttribute('aria-busy', String(loading));
-
-    if (loading) {
-      trigger.dataset.apiRequestOriginalHtml = trigger.innerHTML;
-      if (loadingText) trigger.textContent = loadingText;
-    } else if (trigger.dataset.apiRequestOriginalHtml !== undefined) {
-      trigger.innerHTML = trigger.dataset.apiRequestOriginalHtml;
-      delete trigger.dataset.apiRequestOriginalHtml;
-    }
   }
 
   static clearBanner(target) {

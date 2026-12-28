@@ -13,12 +13,12 @@ class PanelViewController extends Controller
 
     public function calendario()
     {
-        return view('panel.calendario');
+        return view('panel.pantallas.calendario.calendario');
     }
 
-    public function enlaces()
+    public function negocios()
     {
-        return view('panel.enlaces');
+        return view('panel.pantallas.negocios.negocios');
     }
     
     public function ajustes()

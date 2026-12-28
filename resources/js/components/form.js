@@ -1,3 +1,4 @@
+import { lockFormButtons } from './request-buttons.js';
 import $ from 'jquery';
 
 const DEFAULTS = {
@@ -32,22 +33,15 @@ class FormRequest {
     this.$form = $form;
     this.options = { ...DEFAULTS, ...options };
     this.request = null;
-    this.$submitters = this.$form.find('[type="submit"]');
-    this.submitter = null;
-
     this.$form.data('form-request', this);
     this.bind();
   }
 
   bind() {
-    this.$form.on('click.formRequest', '[type="submit"]', (event) => {
-      this.submitter = event.currentTarget;
-    });
-
     if (this.options.autoSubmit) {
       this.$form.on('submit.formRequest', (event) => {
         event.preventDefault();
-        this.submit();
+        this.submit(event.originalEvent?.submitter);
       });
     }
 
@@ -58,8 +52,8 @@ class FormRequest {
     }
   }
 
-  submit() {
-    if (this.request) return this.request;
+  submit(submitter) {
+    if (this.request || this.unlockButtons) return this.request;
 
     this.clearErrors();
 
@@ -67,28 +61,35 @@ class FormRequest {
     if (beforeResult === false) return null;
 
     const form = this.$form.get(0);
-    const formData = new FormData(form);
-
-    if (this.submitter?.name) {
-      formData.append(this.submitter.name, this.submitter.value);
+    const formData = new FormData(form, submitter);
+    let request;
+    try {
+      this.setLoading(true);
+      this.$form.trigger('form:before', [formData, this]);
+      request = $.ajax({
+        url: this.options.url ?? this.$form.attr('action') ?? window.location.href,
+        method: this.options.method ?? this.$form.attr('method') ?? 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        dataType: this.options.dataType ?? 'json',
+        headers: {
+          Accept: 'application/json',
+          ...this.csrfHeaders(),
+          ...this.options.headers,
+        },
+      });
+    } catch (error) {
+      this.setLoading(false);
+      throw error;
     }
 
-    this.setLoading(true);
-    this.$form.trigger('form:before', [formData, this]);
-
-    this.request = $.ajax({
-      url: this.options.url ?? this.$form.attr('action') ?? window.location.href,
-      method: this.options.method ?? this.$form.attr('method') ?? 'POST',
-      data: formData,
-      processData: false,
-      contentType: false,
-      dataType: this.options.dataType ?? 'json',
-      headers: {
-        Accept: 'application/json',
-        ...this.csrfHeaders(),
-        ...this.options.headers,
-      },
-    })
+    this.request = request;
+    request
+      .always(() => {
+        this.request = null;
+        this.setLoading(false);
+      })
       .done((response, textStatus, xhr) => {
         if (this.options.resetOnSuccess) form.reset();
         this.options.success?.(response, this, xhr);
@@ -109,13 +110,11 @@ class FormRequest {
         this.$form.trigger('form:error', [response, this, xhr]);
       })
       .always((...args) => {
-        this.request = null;
-        this.setLoading(false);
         this.options.complete?.(this, ...args);
         this.$form.trigger('form:complete', [this, ...args]);
       });
 
-    return this.request;
+    return request;
   }
 
   csrfHeaders() {
@@ -202,18 +201,12 @@ class FormRequest {
 
   setLoading(loading) {
     this.$form.attr('aria-busy', String(loading));
-    this.$submitters.prop('disabled', loading);
-
-    this.$submitters.each((_, button) => {
-      const $button = $(button);
-
-      if (loading) {
-        $button.data('form-original-html', $button.html());
-        if (this.options.loadingText) $button.text(this.options.loadingText);
-      } else if ($button.data('form-original-html') !== undefined) {
-        $button.html($button.data('form-original-html')).removeData('form-original-html');
-      }
-    });
+    if (loading) {
+      this.unlockButtons ??= lockFormButtons(this.$form[0], this.options.loadingText);
+    } else {
+      this.unlockButtons?.();
+      this.unlockButtons = null;
+    }
 
     this.$form.trigger(loading ? 'form:loading' : 'form:idle', [this]);
     return this;

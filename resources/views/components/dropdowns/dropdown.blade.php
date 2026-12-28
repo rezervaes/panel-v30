@@ -17,7 +17,7 @@
     '[--trigger:hover]' => $trigger === 'hover',
     '[--trigger:click]' => $trigger !== 'hover',
 ]) }}>
-    <x-buttons.button id="{{ $buttonId }}" type="button" variant="white" :size="$size" :disabled="$disabled"
+    <x-buttons.button id="{{ $buttonId }}" type="button" variant="outline" color="neutral" :size="$size" :disabled="$disabled"
         class="hs-dropdown-toggle"
         aria-haspopup="menu" aria-expanded="false" aria-controls="{{ $menuId }}">
         {{ $label }}

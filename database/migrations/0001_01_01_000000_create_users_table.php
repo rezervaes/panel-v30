@@ -37,6 +37,35 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
+
+
+        # OTROS
+        Schema::create('usu_modulos', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('usuario_id')->constrained('users');
+            #
+            $table->boolean('servicios')->default(true);
+            $table->boolean('inscripciones')->default(false);
+            $table->boolean('suscripciones')->default(false);
+            $table->boolean('eventos')->default(false);
+            $table->boolean('pagos')->default(false);
+            $table->boolean('pedidos')->default(false);
+            $table->boolean('cobro_tarjeta')->default(false);
+            #
+            $table->timestamps();
+        });
+
+
+        Schema::create('usu_sub', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('usuario_id')->constrained('users');
+            #
+            $table->json('stripe_compilance');
+            $table->enum('estado', ['active', 'inactive', 'trialing'])->default('trialing');
+            #
+            $table->timestamps();
+        });
+
     }
 
     /**

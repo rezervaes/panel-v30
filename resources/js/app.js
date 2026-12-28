@@ -1,3 +1,4 @@
+import { initNativeForms } from './components/request-buttons.js';
 import $ from 'jquery';
 import _ from 'lodash';
 
@@ -27,6 +28,7 @@ window.axios = axios;
 window.ApiRequest = ApiRequest;
 window.DetalleRequest = DetalleRequest;
 window.FormRequest = FormRequest;
+initNativeForms();
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
