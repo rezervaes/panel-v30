@@ -1,5 +1,5 @@
 @props([
-    'titulo' => null ?? 'Panel',
+    'titulo' => null,
     'extra_info' => false,
 ])
 

@@ -4,6 +4,8 @@ namespace Tests\Feature\API\Negocio;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class NegocioTest extends TestCase
@@ -25,6 +27,32 @@ class NegocioTest extends TestCase
         $user->negocios()->create(self::DATOS);
         $this->withoutVite()->actingAs($user)->get('/panel/negocios')
             ->assertOk()->assertSee('crear_negocio')->assertSee('Taller');
+    }
+
+    public function test_actualizar_imagenes_del_negocio(): void
+    {
+        $disk = Storage::fake('public');
+        $user = $this->usuario();
+        $negocio = $user->negocios()->create(self::DATOS);
+        $url = self::URL.'/'.$negocio->uuid;
+        $icono = UploadedFile::fake()->image('icono.png');
+        $banner = UploadedFile::fake()->image('banner.jpg');
+
+        $this->actingAs($user)->post($url, self::DATOS + [
+            '_method' => 'PUT', 'icono' => $icono, 'banner' => $banner,
+        ])->assertOk();
+        $negocio->refresh();
+        $disk->assertExists([$negocio->icono, $negocio->banner]);
+
+        $this->post($url, ['_method' => 'PATCH', 'banner' => UploadedFile::fake()->image('nuevo.jpg')])
+            ->assertOk()->assertJsonPath('data.icono', $negocio->icono);
+        $disk->assertMissing($negocio->banner);
+        $disk->assertExists([$negocio->icono, $negocio->fresh()->banner]);
+
+        $this->patchJson($url, [
+            'icono' => UploadedFile::fake()->create('archivo.pdf'),
+            'banner' => UploadedFile::fake()->image('grande.png')->size(5001),
+        ])->assertJsonValidationErrors(['icono', 'banner']);
     }
 
     public function test_crud(): void

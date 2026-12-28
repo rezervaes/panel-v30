@@ -10,17 +10,21 @@ class NegocioRequest extends FormRequest
     {
         $texto = $this->isMethod('patch') ? 'sometimes|required|string|max:255' : 'required|string|max:255';
 
+        $imagen = $this->isMethod('post')
+            ? 'nullable|string|max:255'
+            : 'nullable|image|mimes:jpg,png,jpeg|max:5000';
+
         return [
             'nombre' => $texto,
             'direccion' => $texto,
             'c_postal' => $texto,
             'ciudad' => $texto,
             'categoria' => 'sometimes|required|in:peluqueria,hosteleria,hotel,taller,psicologia,otro',
-            'icono' => 'nullable|string|max:255',
+            'icono' => $imagen,
             'horarios' => 'sometimes|array|list',
             'horarios.*' => 'array:dia,inicio,fin',
             ...self::reglasHorario('horarios.*.'),
-            'banner' => 'nullable|string|max:255',
+            'banner' => $imagen,
         ];
     }
 

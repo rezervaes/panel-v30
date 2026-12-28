@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ApiNegocio extends Controller
 {
@@ -52,7 +53,26 @@ class ApiNegocio extends Controller
     {
         $modelo = DB::transaction(function () use ($request, $negocio) {
             $modelo = $this->buscar($request, $negocio, true);
-            $modelo->update($request->safe()->except('horarios'));
+            $datos = $request->safe()->except(['horarios', 'icono', 'banner']);
+            $directorio = "negocios/{$modelo->uuid}";
+
+            foreach (['icono', 'banner'] as $campo) {
+                if (! $request->hasFile($campo)) {
+                    continue;
+                }
+
+                $ruta = $request->file($campo)->store($directorio, 'public');
+                abort_if($ruta === false, 500, 'No se pudo guardar la imagen.');
+                DB::afterRollBack(fn () => Storage::disk('public')->delete($ruta));
+                $datos[$campo] = $ruta;
+
+                $anterior = $modelo->{$campo};
+                if ($anterior && dirname($anterior) === $directorio) {
+                    DB::afterCommit(fn () => Storage::disk('public')->delete($anterior));
+                }
+            }
+
+            $modelo->update($datos);
 
             if ($request->has('horarios')) {
                 $modelo->horarios()->delete();

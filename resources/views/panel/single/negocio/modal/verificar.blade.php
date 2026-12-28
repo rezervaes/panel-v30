@@ -1,4 +1,4 @@
-   <x-drawers.drawer abrir anchura="md" id="modal_verificar_negocio" title="Verificar negocio" description="Verifica tu negocio ahora para poder empezar a aceptar pagos online.">
+   <x-drawers.drawer anchura="md" id="modal_verificar_negocio" title="Verificar negocio" description="Verifica tu negocio ahora para poder empezar a aceptar pagos online.">
       <form action="{{ route('api.negocio.kyc.store', ['negocio' => $negocio->uuid]) }}" class="grid grid-cols-1 gap-4 lg:grid-cols-2" id="crear_kyc" method="POST">
          @csrf
          <p class="col-span-full text-gray-700">
