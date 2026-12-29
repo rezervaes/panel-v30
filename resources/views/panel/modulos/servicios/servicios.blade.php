@@ -1,42 +1,32 @@
 @extends('asset.template.panel')
 
 @section('contenido')
-   <x-header.header_content titulo="Servicios" />
+   <x-header.header_content titulo="Servicios"></x-header.header_content>
 
    <section>
-      <x-table class="border">
-         <tr>
-            <x-table.td class="p-0">
-               <div class="flex flex-col gap-1">
-                  <span class="text-normal">
-                     awpodoawkd
-                  </span>
-                  <span class="text-gray-500 text-xs">
-                     awpodoawkd
-                  </span>
-               </div>
-            </x-table.td>
+      <x-cardhero titulo="Tabla de servicios" descripcion="Todos tus servicios registrados en Rezerva">
+         <x-slot:botones>
+            <x-buttons.button size="xs" command="show-modal" commandfor="modal_crear_servicio" variant="soft" color="blue">
+               Añadir servicio
+            </x-buttons.button>
+         </x-slot:botones>
 
-            <x-table.td class="p-0">
-               awdoawokd
-            </x-table.td>
-
-            <x-table.td class="p-0">
-               awdoawokd
-            </x-table.td>
-
-            <x-table.td class="p-0">
-               awdoawokd
-            </x-table.td>
-
-            <x-table.td class="p-0">
-               awdoawokd
-            </x-table.td>
-
-            <x-table.td class="p-0">
-               awdoawokd
-            </x-table.td>
-         </tr>
-      </x-table>
+         @include('panel.modulos.servicios.tabla.servicios')
+      </x-cardhero>
    </section>
+@endsection
+
+@section('modales')
+   @include('panel.modulos.servicios.modal.crear_servicio')
+@endsection
+
+@section('scripts')
+   <script type="module">
+      FormRequest.create('#crear_servicio', {
+         loadingText: 'Guardando...',
+         success() {
+            window.location.reload();
+         },
+      });
+   </script>
 @endsection

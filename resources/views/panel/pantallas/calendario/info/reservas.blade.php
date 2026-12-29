@@ -9,17 +9,53 @@
                   <x-badge color="gray">
                      {{ Carbon\Carbon::parse($reserva->inicio)->format('H:i\h') }}
                   </x-badge>
+
+                  <div class="table-cell lg:hidden">
+                     @switch($reserva->estado)
+                        @case('pendiente')
+                           <x-badge color="yellow">
+                              Pendiente
+                           </x-badge>
+                        @break
+
+                        @case('confirmado')
+                           <x-badge color="green">
+                              Confirmado
+                           </x-badge>
+                        @break
+
+                        @case('cancelado')
+                           <x-badge color="red">
+                              Cancelado
+                           </x-badge>
+                        @break
+
+                        @case('terminado')
+                           <x-badge color="gray">
+                              Terminado
+                           </x-badge>
+                        @break
+
+                        @default
+                     @endswitch
+                  </div>
                </div>
+
+               <div class="table-cell lg:hidden">
+                  <span class="font-normal">{{ ucfirst($reserva->servicio[0]['nombre']) }}</span>
+               </div>
+
                <div class="flex items-center gap-1 text-md">
                   <span>{{ $reserva->cliente['nombre'] }}</span> <span>{{ $reserva->cliente['apellido'] }}</span>
                </div>
+
             </div>
          </div>
       </x-table.td>
 
-      <x-table.td>{{ ucfirst($reserva->servicio[0]['nombre']) }}</x-table.td>
+      <x-table.td class="hidden lg:table-cell">{{ ucfirst($reserva->servicio[0]['nombre']) }}</x-table.td>
 
-      <x-table.td>
+      <x-table.td class="hidden lg:table-cell">
          @switch($reserva->estado)
             @case('pendiente')
                <x-badge color="yellow">

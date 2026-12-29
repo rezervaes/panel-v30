@@ -4,6 +4,7 @@ namespace App\Models\Servicios;
 
 use App\Models\Concerns\HasUuidColumn;
 use App\Models\Negocios\Negocio;
+use App\Models\Reserva\ReservaServicio;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,11 @@ class Servicio extends Model
 
     protected $table = 'servicios';
 
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
+
     protected function casts(): array
     {
         return [
@@ -36,6 +42,13 @@ class Servicio extends Model
     public function negocio(): BelongsTo
     {
         return $this->belongsTo(Negocio::class, 'negocio_id');
+    }
+
+    public function reservas()
+    {
+        return ReservaServicio::whereJsonContains('servicio', [
+            ['uuid' => $this->uuid],
+        ]);
     }
 
     public function configuraciones(): HasMany

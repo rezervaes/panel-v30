@@ -56,7 +56,7 @@ class ApiServicio extends Controller
         $datos = $request->validate([
             'nombre' => ['sometimes', 'string', 'max:255'],
             'precio' => ['sometimes', 'numeric', 'between:1,99999', 'decimal:0,2'],
-            'duracion' => ['sometimes', 'integer', 'between:1,2147483647'],
+            'duracion' => ['sometimes', 'integer', 'between:1,500'],
             'descripcion' => ['sometimes', 'string', 'max:255'],
             'icono' => ['sometimes', 'image', 'mimes:jpg,png,jpeg', 'max:6000'],
             'banner' => ['sometimes', 'image', 'mimes:jpg,png,jpeg', 'max:6000'],

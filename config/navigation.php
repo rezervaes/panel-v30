@@ -25,7 +25,7 @@ return [
             'items' => [
                 [
                     'label' => 'Servicios',
-                    'icon' => 'heroicon-s-x-mark',
+                    'icon' => 'heroicon-s-square-2-stack',
                     'route' => 'modulo.servicios',
                 ],
                 [

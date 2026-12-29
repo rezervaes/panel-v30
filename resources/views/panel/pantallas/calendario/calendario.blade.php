@@ -67,6 +67,23 @@
                <!-- End Header -->
 
                <table class="min-w-full divide-y divide-table-line">
+                  <thead>
+                     <x-table.th>
+                        Cliente
+                     </x-table.th>
+
+                     <x-table.th class="lg:table-cell hidden">
+                        Servicio
+                     </x-table.th>
+
+                     <x-table.th class="lg:table-cell hidden">
+                        Estado
+                     </x-table.th>
+
+                     <x-table.th>
+
+                     </x-table.th>
+                  </thead>
                   <tbody tabla-reservas class="divide-y divide-table-line">
                      <tr>
                         <td class="p-5">

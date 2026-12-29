@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Negocios\Negocio;
+use App\Models\Servicios\Servicio;
 
 class SingleView extends Controller
 {
@@ -27,5 +28,10 @@ class SingleView extends Controller
         }
 
         return view('panel.single.negocio.negocio', compact('negocio', 'horarios', 'dias'));
+    }
+
+    public function servicio(Servicio $servicio)
+    {
+        return view('panel.single.servicio.servicio', compact('servicio'));
     }
 }
