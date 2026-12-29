@@ -45,7 +45,7 @@ return new class extends Migration
             $table->uuid();
             #
             $table->foreignId('negocio_id')->constrained('negocios');
-            $table->enum('estado', ['confirmado','pendiente','cancelado'])->default('pendiente');
+            $table->enum('estado', ['confirmado','pendiente','cancelado','terminado'])->default('pendiente');
             $table->json('cliente')->nullable();
             $table->json('servicio')->nullable();
             #
