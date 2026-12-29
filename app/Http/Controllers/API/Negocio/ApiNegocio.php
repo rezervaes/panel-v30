@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Negocio\NegocioRequest;
 use App\Models\Negocios\Negocio as ModeloNegocio;
 use App\Models\Negocios\Negocio;
+use App\Models\Reserva\ReservaServicio;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -47,6 +49,30 @@ class ApiNegocio extends Controller
 
     public function show(Request $request, string $negocio): JsonResponse
     {
+        if ($request['query'] == 'servicios') {
+            $servicios = Negocio::whereUuid($negocio)->first()->servicios;
+            $vista = view('panel.pantallas.calendario.info.selector_servicios', compact('servicios'))->render();
+
+            return response()->json([
+                'servicios' => $vista
+            ]);
+        }
+
+        if ($request['query'] == 'reservas') {
+            $negocio = Negocio::whereUuid($negocio)->first();
+
+            $inicio = $request['fecha'] ? Carbon::parse($request['fecha'])->startOfDay() : Carbon::now()->startOfDay();
+            $fin = $request['fecha'] ? Carbon::parse($request['fecha'])->endOfDay() : Carbon::now()->endOfDay();
+
+            $reservas = ReservaServicio::where('negocio_id', $negocio->id)->whereBetween('inicio', [$inicio, $fin])->orderBy('inicio')->get();
+
+            $vista = view('panel.pantallas.calendario.info.reservas', compact('reservas'))->render();
+
+            return response()->json([
+                'reservas' => $vista
+            ]);
+        }
+
         return response()->json(['data' => $this->buscar($request, $negocio)->load('horarios')]);
     }
 

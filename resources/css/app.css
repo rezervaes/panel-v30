@@ -84,3 +84,14 @@ button{
         scale: 1;
     }
 }
+
+/* Evita el zoom automático al enfocar campos de texto en móviles. */
+@media (pointer: coarse) {
+    input:not([type]),
+    input:is([type=""], [type="text"], [type="email"], [type="password"], [type="search"], [type="tel"], [type="url"], [type="number"]),
+    textarea,
+    [contenteditable="true"],
+    [contenteditable="plaintext-only"] {
+        font-size: max(16px, 1rem);
+    }
+}

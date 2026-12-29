@@ -1,14 +1,12 @@
 <?php
 
-namespace App\Models\Negocios;
+namespace App\Models\Reserva;
 
 use App\Models\Concerns\HasUuidColumn;
-use App\Models\Servicios\Servicio;
-use App\Models\User;
+use App\Models\Negocios\Negocio;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'negocio_id',

@@ -20,7 +20,7 @@ export default defineConfig({
         host: '0.0.0.0',
         port: 5186,
         hmr: {
-            host: '192.168.1.30',
+            host: '192.168.1.52',
             port: 5186,
         },
         watch: {

@@ -1,7 +1,7 @@
 @props ([
     'id' => null, 'name' => null, 'value' => '1', 'label' => null, 'description' => null,
     'error' => null, 'size' => 'md', 'color' => 'primary', 'square' => false, 'icons' => false,
-    'checked' => false, 'disabled' => false, 'required' => false, 'rows' => null,
+    'activate' => null, 'checked' => false, 'disabled' => false, 'required' => false, 'rows' => null,
 ])
 
 @php
@@ -26,6 +26,7 @@
       value="{{ $value }}"
       type="checkbox"
       role="switch"
+      @if ($activate !== null) data-activate="{{ $activate }}" @endif
       @checked ($checked)
       @disabled ($disabled)
       @if ($required) required @endif

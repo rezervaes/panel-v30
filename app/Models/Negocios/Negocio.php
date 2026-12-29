@@ -3,9 +3,9 @@
 namespace App\Models\Negocios;
 
 use App\Models\Concerns\HasUuidColumn;
+use App\Models\Reserva\ReservaServicio;
 use App\Models\Servicios\Servicio;
 use App\Models\User;
-use App\Models\Reserva\Servicio as ReservaServicio;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -61,7 +61,7 @@ class Negocio extends Model
 
     public function servicios(): HasMany
     {
-        return $this->hasMany(Servicio::class, 'negocio_id');
+        return $this->hasMany(Servicio::class, 'negocio_id')->orderBy('id');
     }
 
     public function reservas(): HasMany

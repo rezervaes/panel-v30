@@ -1,3 +1,4 @@
+import './components/switch.js';
 import { initNativeForms } from './components/request-buttons.js';
 import $ from 'jquery';
 import _ from 'lodash';

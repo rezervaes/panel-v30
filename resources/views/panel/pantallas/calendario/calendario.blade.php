@@ -29,36 +29,36 @@
             <x-calendario.semana :solo-futuro="false" />
          </div>
 
-         <div class="caja">
-            <x-forms.select selector-negocio size="sm" label="Negocio">
-               @foreach ($negocios as $negocio)
-                  <option value="{{ $negocio->uuid }}">{{ $negocio->nombre }}</option>
-               @endforeach
-            </x-forms.select>
-         </div>
+         <div class="flex gap-2 items-center">
+            <div class="flex-1">
+               <x-forms.select selector-negocio size="sm">
+                  @foreach ($negocios as $negocio)
+                     <option value="{{ $negocio->uuid }}">{{ $negocio->nombre }}</option>
+                  @endforeach
+               </x-forms.select>
+            </div>
 
-         <div class="lg:hidden block flex items-center justify-between gap-4">
-            <x-forms.input class="lg:sm" size="xs" placeholder="Negocio" />
-
-            <x-buttons.button command="show-modal" commandfor="modal_crear_enlace_pago" size="xs" class="ml-auto" variant="solid">
-               Añadir reserva
-            </x-buttons.button>
+            <div class="lg:hidden block flex items-center justify-between gap-4">
+               <x-buttons.button size="sm" command="show-modal" commandfor="modal_crear_reserva" color="blue">
+                  Crear reserva
+               </x-buttons.button>
+            </div>
          </div>
       </div>
 
       {{-- Calendario --}}
-      <div class="caja grid lg:grid-rows-[auto_1fr] grid-rows-1 gap-3 h-full overflow-y-auto">
+      <div class="caja grid lg:grid-rows-[1fr] grid-rows-1 gap-3 h-full overflow-y-auto">
          <!-- Table -->
-         <div class="min-w-full">
-            <div class="border border-table-line rounded-lg overflow-x-auto [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb">
-               <div class="py-3 px-4 border-b border-table-line flex justify-between">
+         <div class="min-w-full h-full">
+            <div class="h-full border border-table-line rounded-lg overflow-x-auto [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-none [&::-webkit-scrollbar-track]:bg-scrollbar-track [&::-webkit-scrollbar-thumb]:bg-scrollbar-thumb">
+               <div class="relative lg:flex hidden py-3 px-4 border-b border-table-line flex items-center justify-between">
                   <!-- Header -->
-                  <div class="relative flex-1 max-w-xs">
-                     <x-forms.input size="sm" placeholder="Búsqueda por cliente, UUID..." class="" />
+                  <div class="relative lg:block hidden flex-1 max-w-xs">
+                     00:00:00
                   </div>
 
                   <!-- Header -->
-                  <div class="relative">
+                  <div class="relative lg:block hidden">
                      <x-buttons.button size="sm" command="show-modal" commandfor="modal_crear_reserva" color="blue">
                         Crear reserva
                      </x-buttons.button>
@@ -69,10 +69,8 @@
                <table class="min-w-full divide-y divide-table-line">
                   <tbody tabla-reservas class="divide-y divide-table-line">
                      <tr>
-                        <td>
-                           <div class="h-100">
-                              <x-skeleton />
-                           </div>
+                        <td class="p-5">
+                           <x-loader size="7" />
                         </td>
                      </tr>
                   </tbody>
@@ -92,29 +90,86 @@
          </td>
       </tr>
    </template>
+
+   <template id="tmp_loader_circle">
+
+      <tr>
+         <td class="p-4">
+            <x-loader size="7" />
+         </td>
+      </tr>
+   </template>
 @endsection
 
 @section('modales')
    @include('panel.pantallas.calendario.modal.crear_reserva')
+   <section id="modalescarga"></section>
 @endsection
 
 @section('scripts')
    <script type="module">
+      let negocio = $('select[selector-negocio]').val();
+      let fecha = null;
+
+      // Cambio de negocio
       $('select[selector-negocio]').on('change', function() {
-         let negocio = $(this).val();
-         reservas(negocio);
+         negocio = $(this).val();
+         reservas();
       });
 
-      function reservas(negocio) {
-         // Peticion
-         ApiRequest.get('/api/v1/negocio/' + negocio + '/reservas', {
-            success(res) {
-               console.log(res);
+      // Calendario mensual
+      document.addEventListener('calendario:seleccion', function(e) {
+         fecha = e.detail.fecha;
+         reservas();
+      });
+
+      // Calendario semanal
+      document.addEventListener('week-calendar:change', function(e) {
+         fecha = e.detail.date;
+         reservas();
+      });
+
+      // Carga inicial
+      reservas();
+
+      function reservas() {
+         if (!negocio) return;
+         let loader = document.getElementById('tmp_loader_circle');
+
+         ApiRequest.get('/api/v1/negocio/' + negocio, {
+            key: 'reservas-calendario',
+            data: {
+               query: 'reservas',
+               ...(fecha && {
+                  fecha
+               })
             },
-            complete(res) {
-               console.log(res);
+            before() {
+               $('tbody[tabla-reservas]').empty().append(loader.content.cloneNode(true));
+            },
+            success(res) {
+               $('tbody[tabla-reservas]').html(res.reservas);
             }
-         })
+         });
       }
+
+      $(document).on('click', 'button[data-reserva]', function() {
+         ApiRequest.get('/api/v1/reserva/' + this.dataset.reserva, {
+            key: 'detalle-reserva',
+            trigger: this,
+            success(res) {
+               $('#modalescarga').html(res.reserva);
+               RezervaUI.initSelects();
+
+               FormRequest.create('#actualizar_reserva', {
+                  loadingText: 'Guardando...',
+                  success() {
+                     document.getElementById('modal_actualizar_reserva').close();
+                     reservas();
+                  },
+               });
+            },
+         });
+      });
    </script>
 @endsection

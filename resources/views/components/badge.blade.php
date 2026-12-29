@@ -9,7 +9,7 @@
    $colors = [
        'teal' => 'bg-teal-100 text-teal-800 dark:bg-teal-500/10 dark:text-teal-500',
        'gray' => 'bg-gray-100 text-gray-800 dark:bg-gray-500/10 dark:text-gray-500',
-       'green' => 'bg-green-100 text-green-800 dark:bg-green-500/10 dark:text-green-500',
+       'green' => 'bg-green-100 text-green-800 dark:bg-green-600/10 dark:text-green-500',
        'yellow' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/10 dark:text-yellow-500',
        'blue' => 'bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-500',
        'red' => 'bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-500',

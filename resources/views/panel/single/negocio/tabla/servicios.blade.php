@@ -15,7 +15,7 @@
                <div class="flex items-center gap-3">
                   {{-- INFO --}}
                   <div class="flex flex-col gap-0.5 w-10 h-10">
-                     <img class="border shadow rounded-xl" src="{{ $icono }}">
+                     <img class="border shadow rounded-xl h-10 w-10 object-cover" src="{{ $icono }}">
                   </div>
 
                   {{-- INFO --}}
