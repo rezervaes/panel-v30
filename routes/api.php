@@ -15,7 +15,6 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
-
 Route::prefix('webhook')->group(function () {
     Route::post('didit', [ApiWebhookDidit::class, 'didit'])->name('webhook.didit');
     Route::post('stripe', ApiWebhookStripe::class)->name('webhook.stripe');

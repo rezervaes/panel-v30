@@ -63,7 +63,8 @@ class ApiPago extends Controller
 
         // Preparación con Stripe
         $checkout = $stripe->crearCheckout($pago, $monto, [
-            'pago' => $pago->uuid
+            'refer' => $pago->uuid,
+            'webhook' => 'wh_enlace'
         ],
         [
             'success' => 'https://google.com',

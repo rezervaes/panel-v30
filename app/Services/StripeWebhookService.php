@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Pagos\Pago;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -16,6 +17,16 @@ class StripeWebhookService
     {
         $webhook = $session->metadata->webhook ?? null;
         $refer = $session->metadata->refer ?? null;
+
+        switch ($webhook) {
+            case 'wh_enlace':
+                $this->wh_enlace($refer);
+            break;
+            
+            default:
+                Log::info('DEFAULT ACT');
+            break;
+        }
 
         // Lista explícita: los metadatos no pueden ejecutar métodos arbitrarios.
         if ($webhook !== 'wh_pago') {
@@ -33,6 +44,18 @@ class StripeWebhookService
     public function wh_pago(string $refer, Session $session): void
     {
        Log::info('OK');
+    }
+
+    public function wh_enlace(string $refer): void
+    {
+        // Localizar pago
+        $pago = Pago::whereUuid($refer)->first();
+
+        $pago->update([
+            'estado' => 'pagado'
+        ]);
+
+        Log::info($pago);
     }
 
     public function procesarCargo(Charge $charge): void
