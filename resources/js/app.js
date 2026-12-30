@@ -66,11 +66,16 @@ const initSortables = () => {
   });
 };
 
+const initializedClipboards = new WeakSet();
+
 const initClipboards = () => {
   document.querySelectorAll('.js-clipboard, .js-clipboard-example').forEach((button) => {
+    if (initializedClipboards.has(button)) return;
+
     const clipboard = new ClipboardJS(button, {
       container: button.closest('dialog') ?? document.body,
     });
+    initializedClipboards.add(button);
     const defaultIcon = button.querySelector('.js-clipboard-default');
     const successIcon = button.querySelector('.js-clipboard-success');
     const label = button.querySelector('.js-clipboard-success-text');
@@ -148,6 +153,7 @@ window.RezervaUI = {
   initSelects() {
     HSSelect.autoInit();
   },
+  initClipboard: initClipboards,
   initDropdowns() {
     HSDropdown.autoInit();
   },

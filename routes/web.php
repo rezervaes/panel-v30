@@ -29,6 +29,8 @@ Route::prefix('panel')->middleware('auth')->group(function () {
 
 Route::prefix('panel/m/')->middleware('auth')->group(function () {
     Route::get('servicios', [ModuloView::class, 'servicios'])->name('modulo.servicios');
+    Route::get('pagos', [ModuloView::class, 'pagos'])->name('modulo.pagos');
+    Route::get('eventos', [ModuloView::class, 'eventos'])->name('modulo.eventos');
 });
 
 Route::prefix('single')->group(function () {

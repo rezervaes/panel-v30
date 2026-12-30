@@ -11,7 +11,7 @@ class StripeService
     public function __construct(private readonly StripeClient $stripe) {}
 
     /** El monto se recibe en euros; los metadatos deben ser pares clave/valor de Stripe. */
-    public function crearCheckout(Pago $pago, float $monto, array $metadata = [], array $redirects = []): string
+    public function crearCheckout(Pago $pago, float $monto, array $metadata = [], array $redirects = []): array
     {
         if (!is_finite($monto) || $monto <= 0 || round($monto * 100) < 1) {
             throw new InvalidArgumentException('El monto debe ser mayor que cero.');
@@ -32,10 +32,22 @@ class StripeService
             ]],
             'metadata' => $metadata,
             'payment_intent_data' => ['metadata' => $metadata],
-            'success_url' => $redirects['success'] ?: url('/?checkout=success&session_id={CHECKOUT_SESSION_ID}'),
-            'cancel_url' => $redirects['cancel'] ?: url('/?checkout=cancel'),
+            'success_url' => $redirects['success'] ?? url('/?checkout=success&session_id={CHECKOUT_SESSION_ID}'),
+            'cancel_url' => $redirects['cancel'] ?? url('/?checkout=cancel'),
         ]);
 
-        return $checkout->url;
+        // Datos de la sesión al crearla. Stripe expresa el importe en céntimos.
+        return [
+            'id' => $checkout->id,
+            'url' => $checkout->url,
+            'client_reference_id' => $checkout->client_reference_id,
+            'status' => $checkout->status,
+            'payment_status' => $checkout->payment_status,
+            'amount_total' => $checkout->amount_total,
+            'currency' => $checkout->currency,
+            'created' => $checkout->created,
+            'expires_at' => $checkout->expires_at,
+            'livemode' => $checkout->livemode,
+        ];
     }
 }

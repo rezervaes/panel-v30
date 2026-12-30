@@ -35,6 +35,10 @@ return [
         ],
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+    ],
+
     'didit' => [
         'api_url' => env('DIDIT_API_URL', 'https://verification.didit.me'),
         'api_key' => env('DIDIT_API_KEY'),

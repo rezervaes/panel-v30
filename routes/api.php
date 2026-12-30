@@ -3,12 +3,14 @@
 use App\Http\Controllers\API\Negocio\ApiNegocio;
 
 use App\Http\Controllers\API\Negocio\KYC\ApiNegocioKyc;
+use App\Http\Controllers\API\Pago\ApiPago;
 use App\Http\Controllers\API\Reserva\ApiReservaServicio;
 use App\Http\Controllers\API\Servicio\ApiServicio;
 use App\Http\Controllers\API\Webhook\ApiWebhookDidit;
 use App\Http\Controllers\API\Webhook\ApiWebhookStripe;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+
 
 
 Route::prefix('webhook')->group(function () {
@@ -56,5 +58,8 @@ Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
 
     # Reserva servicios
     Route::apiResource('reserva', ApiReservaServicio::class)->names('api.reserva.servicio');
+
+    # Pagos
+    Route::apiResource('pago', ApiPago::class)->names('api.pago');
 });
 

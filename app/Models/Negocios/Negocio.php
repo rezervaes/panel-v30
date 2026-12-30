@@ -3,6 +3,7 @@
 namespace App\Models\Negocios;
 
 use App\Models\Concerns\HasUuidColumn;
+use App\Models\Pagos\Pago;
 use App\Models\Reserva\ReservaServicio;
 use App\Models\Servicios\Servicio;
 use App\Models\User;
@@ -67,5 +68,10 @@ class Negocio extends Model
     public function reservas(): HasMany
     {
         return $this->hasMany(ReservaServicio::class, 'negocio_id');
+    }
+
+    public function pagos(): HasMany
+    {
+        return $this->hasMany(Pago::class, 'negocio_id');
     }
 }

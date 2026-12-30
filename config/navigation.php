@@ -44,8 +44,8 @@ return [
                     'route' => 'modulo.eventos',
                 ],
                 [
-                    'label' => 'Pagos',
-                    'icon' => 'heroicon-s-x-mark',
+                    'label' => 'Enlaces de pago',
+                    'icon' => 'heroicon-s-credit-card',
                     'route' => 'modulo.pagos',
                 ],
                 [
