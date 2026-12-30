@@ -6,12 +6,12 @@
    <section>
       <x-cardhero titulo="Tabla de eventos" descripcion="Todos tus eventos registrados en Rezerva">
          <x-slot:botones>
-            <x-buttons.button size="xs" command="show-modal" commandfor="modal_crear_servicio" variant="soft" color="blue">
+            <x-buttons.button size="xs" command="show-modal" commandfor="modal_crear_evento" variant="soft" color="blue">
                Añadir evento
             </x-buttons.button>
          </x-slot:botones>
 
-         @include('panel.modulos.eventos.tabla.eventos')
+         @include('panel.modulos.eventos.tabla.eventos', ['eventos' => $negocios->pluck('eventos')->flatten()])
       </x-cardhero>
    </section>
 @endsection

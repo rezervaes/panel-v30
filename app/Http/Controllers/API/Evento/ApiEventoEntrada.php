@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers\API\Evento;
+
+use App\Http\Controllers\Controller;
+use App\Models\Evento\Entrada;
+use App\Models\Evento\Evento;
+use Illuminate\Http\Request;
+
+class ApiEventoEntrada extends Controller
+{
+    // Store
+    public function store(Evento $evento, Request $request)
+    {
+        abort_unless($request->user()->negocios()->whereKey($evento->negocio_id)->exists(), 404);
+
+        // Validar
+        $val = $request->validate([
+            'nombre' => ['required', 'string', 'max:100'],
+            'descripcion' => ['required', 'string', 'max:300'],
+            'precio' => ['required', 'min:0', 'max:10000'],
+            'banner' => ['nullable', 'file', 'mimes:jpg,png,jpeg'],
+            'icono' => ['nullable', 'file', 'mimes:jpg,png,jpeg'],
+            'visible' => ['nullable', 'boolean'],
+        ]);
+
+        $val['visible'] = $request->boolean('visible');
+        $val['evento_id'] = $evento->id;
+
+        // Evento
+        $entrada = Entrada::create($val);
+
+        // Response
+        return response()->json([
+            'msg' => 'Creado'
+        ]);
+    }
+}

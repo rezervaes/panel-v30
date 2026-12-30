@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\API\Evento\ApiEvento;
+use App\Http\Controllers\API\Evento\ApiEventoEntrada;
+use App\Http\Controllers\API\Evento\ApiEventoReserva;
 use App\Http\Controllers\API\Negocio\ApiNegocio;
 
 use App\Http\Controllers\API\Negocio\KYC\ApiNegocioKyc;
@@ -61,5 +64,14 @@ Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
 
     # Pagos
     Route::apiResource('pago', ApiPago::class)->names('api.pago');
+
+    # Evento
+    Route::apiResource('evento', ApiEvento::class)->names('api.evento');
+
+    # Evento reserva
+    Route::apiResource('evento.reserva', ApiEventoReserva::class)->names('api.evento.reserva');
+
+    # Entrada
+    Route::apiResource('evento.entrada', ApiEventoEntrada::class)->names('api.evento.entrada');
 });
 

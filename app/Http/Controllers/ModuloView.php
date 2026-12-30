@@ -21,7 +21,7 @@ class ModuloView extends Controller
 
     public function eventos()
     {
-        $eventos = Auth::user()->negocios->pluck('eventos');
-        return view('panel.modulos.eventos.eventos', compact('eventos'));
+        $negocios = Auth::user()->negocios()->with('eventos')->get();
+        return view('panel.modulos.eventos.eventos', compact('negocios'));
     }
 }
