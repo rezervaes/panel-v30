@@ -53,7 +53,7 @@
 
    <script type="module">
       $(document).on('click', 'button[data-reserva]', function() {
-         ApiRequest.get('/api/v1/reserva/' + this.dataset.reserva, {
+         ApiRequest.get('/api/v1/evento/reserva/' + this.dataset.reserva, {
             key: 'detalle-reserva',
             trigger: this,
             success(res) {

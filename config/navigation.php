@@ -40,7 +40,7 @@ return [
                 ],
                 [
                     'label' => 'Eventos',
-                    'icon' => 'heroicon-s-x-mark',
+                    'icon' => 'heroicon-s-megaphone',
                     'route' => 'modulo.eventos',
                 ],
                 [

@@ -9,6 +9,16 @@ use Illuminate\Http\Request;
 
 class ApiEventoEntrada extends Controller
 {
+    // SHOW
+    public function show(Entrada $entrada)
+    {
+        abort_if(!$entrada, 404, 'No se ha encontrado entrada');
+
+        return response()->json([
+            'entrada' => view('panel.single.evento.info.info_entrada', compact('entrada'))->render()
+        ]);
+    }
+
     // Store
     public function store(Evento $evento, Request $request)
     {

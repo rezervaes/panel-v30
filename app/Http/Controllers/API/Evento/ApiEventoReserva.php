@@ -10,6 +10,17 @@ use Illuminate\Http\Request;
 
 class ApiEventoReserva extends Controller
 {
+
+    // SHOW
+    public function show(ReservaEvento $reserva)
+    {
+        abort_if(!$reserva, 404, 'No se ha encontrado reserva');
+
+        return response()->json([
+            'reserva' => view('panel.single.evento.info.info_reserva', compact('reserva'))->render()
+        ]);
+    }
+
     // store
     public function store(Evento $evento, Request $request)
     {

@@ -62,7 +62,7 @@
 
    <script type="module">
       $(document).on('click', 'button[data-entrada]', function() {
-         ApiRequest.get('/api/v1/entrada/' + this.dataset.entrada, {
+         ApiRequest.get('/api/v1/evento/entrada/' + this.dataset.entrada, {
             key: 'detalle-entrada',
             trigger: this,
             success(res) {
