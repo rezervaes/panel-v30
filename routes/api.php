@@ -71,6 +71,6 @@ Route::prefix('v1')->middleware(['web', 'auth'])->group(function () {
     Route::apiResource('evento/reserva', ApiEventoReserva::class)->names('api.evento.reserva');
 
     # Entrada
-    Route::apiResource('evento/entrada', ApiEventoEntrada::class)->names('api.evento.entrada');
+    Route::apiResource('evento/{evento}/entrada', ApiEventoEntrada::class)->names('api.evento.entrada');
 });
 

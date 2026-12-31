@@ -4,6 +4,13 @@
       <input type="hidden" name="visible" value="0">
       <x-forms.switch name="visible" description="Activa la entrada para que cualquier persona pueda verlo publicamente." label="Activar entrada" rows="lg:2 df:1" size="sm" />
       <hr class="col-span-full my-2">
+
+      <input type="hidden" name="stockable" value="0">
+      <x-forms.switch name="stockable" activate="stock" description="Si esta entrada tiene un número limitado de stock o pases." label="Limitar venta" rows="lg:2 df:1" size="sm" />
+      <x-forms.input name="stock" disabled label="Número de stock" value="100" placeholder="1000" rows="lg:2 df:1" size="sm" />
+
+      <hr class="col-span-full my-2">
+
       <x-forms.input name="nombre" label="Nombre" placeholder="Taller de cerámica" maxlength="255" rows="lg:2 df:1" size="sm" />
       <x-forms.textarea name="descripcion" label="Descripción" placeholder="¿En qué consiste el evento?" maxlength="255" helper="Máximo 255 caracteres." rows="lg:2 df:1" size="sm" />
       <x-forms.input value="10" type="number" min="0" max="1000" step="0.01" name="precio" label="Precio de entrada" placeholder="Precio de la entrada" rows="lg:2 df:1" size="sm" />

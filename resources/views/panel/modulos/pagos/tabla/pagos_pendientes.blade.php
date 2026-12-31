@@ -6,7 +6,7 @@
       <x-table.th>Fecha emisión</x-table.th>
    </thead>
    <tbody class="divide-y">
-      @forelse ($negocios->pluck('pagos')->flatten() as $pago)
+      @forelse ($pagos_pendientes as $pago)
          <tr>
             <x-table.td class="font-medium">
                <div class="flex items-center gap-2.5">

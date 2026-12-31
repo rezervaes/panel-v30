@@ -35,7 +35,10 @@ return new class extends Migration
             #
             $table->string('nombre');
             $table->string('descripcion')->nullable();
-            $table->decimal('precio',places:2,total:10)->default(0);
+            $table->decimal('precio', places: 2, total: 10)->default(0);
+            #
+            $table->boolean('stockable')->default(false);
+            $table->integer('stock')->default(0);
             #
             $table->string('banner')->nullable();
             $table->string('icono')->nullable();

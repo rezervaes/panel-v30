@@ -6,7 +6,7 @@
       <x-table.th>Fecha emisión</x-table.th>
    </thead>
    <tbody class="divide-y">
-      @forelse ($pagos as $pago)
+      @forelse ($pagos_completados as $pago)
          <tr>
             <x-table.td class="font-medium">
                <div class="flex items-center gap-2.5">

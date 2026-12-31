@@ -2,7 +2,7 @@
 
 @php
    $pagos = $negocios->pluck('pagos')->flatten(1);
-   $pendientes = $pagos->where('estado', 'pendientes');
+   $pendientes = $pagos->where('estado', 'pendiente');
    $completados = $pagos->where('estado', 'pagado');
 @endphp
 
@@ -17,13 +17,13 @@
             </x-buttons.button>
          </x-slot:botones>
 
-         @include('panel.modulos.pagos.tabla.pagos', ['pagos' => $pendientes])
+         @include('panel.modulos.pagos.tabla.pagos_pendientes', ['pagos_pendientes' => $pendientes])
       </x-cardhero>
    </section>
 
    <section>
       <x-cardhero titulo="Pagos procesados" descripcion="Pagos que se han procesado con éxito">
-         @include('panel.modulos.pagos.tabla.pagos_completados', ['pagos' => $completados])
+         @include('panel.modulos.pagos.tabla.pagos_completados', ['pagos_completados' => $completados])
       </x-cardhero>
    </section>
 @endsection

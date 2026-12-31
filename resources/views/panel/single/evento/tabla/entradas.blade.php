@@ -7,6 +7,7 @@
 
          <tr>
             <x-table.td class="font-medium">
+
                <div class="flex items-center gap-2.5">
                   {{-- ICONO --}}
                   <div class="relative w-10 h-10">
@@ -44,6 +45,22 @@
 
                   @default
                @endswitch
+            </x-table.td>
+
+            <x-table.td class="font-medium">
+               @if ($entrada->stockable)
+                  <div class="caja">
+                     <x-badge color="gray">
+                        {{ $entrada->stock }} disponibles
+                     </x-badge>
+                  </div>
+               @else
+                  <div class="caja">
+                     <x-badge color="gray">
+                        Sin límite
+                     </x-badge>
+                  </div>
+               @endif
             </x-table.td>
 
             <x-table.td class="text-end">

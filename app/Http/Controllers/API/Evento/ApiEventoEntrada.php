@@ -32,6 +32,8 @@ class ApiEventoEntrada extends Controller
             'banner' => ['nullable', 'file', 'mimes:jpg,png,jpeg'],
             'icono' => ['nullable', 'file', 'mimes:jpg,png,jpeg'],
             'visible' => ['nullable', 'boolean'],
+            'stockable' => ['nullable', 'boolean'],
+            'stock' => ['nullable', 'min:1', 'required_without:stockable'],
         ]);
 
         $val['visible'] = $request->boolean('visible');
