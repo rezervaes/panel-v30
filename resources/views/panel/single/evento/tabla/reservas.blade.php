@@ -38,7 +38,7 @@
             </x-table.td>
 
             <x-table.td class="text-end">
-               <x-buttons.button data-reserva="{{ $reserva->uuid }}" size="xs" slim variant="link">
+               <x-buttons.button data-reserva="{{ $reserva->uuid }}" data-evento="{{ $reserva->evento->uuid }}" size="xs" slim variant="link">
                   Detalles
                </x-buttons.button>
             </x-table.td>
@@ -53,7 +53,7 @@
 
    <script type="module">
       $(document).on('click', 'button[data-reserva]', function() {
-         ApiRequest.get('/api/v1/evento/reserva/' + this.dataset.reserva, {
+         ApiRequest.get('/api/v1/evento/' + this.dataset.evento + '/reserva/' + this.dataset.reserva, {
             key: 'detalle-reserva',
             trigger: this,
             success(res) {

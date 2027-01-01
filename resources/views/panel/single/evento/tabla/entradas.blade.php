@@ -64,7 +64,7 @@
             </x-table.td>
 
             <x-table.td class="text-end">
-               <x-buttons.button data-entrada="{{ $entrada->uuid }}" size="xs" slim variant="link">
+               <x-buttons.button data-entrada="{{ $entrada->uuid }}" data-evento="{{ $entrada->evento->uuid }}" size="xs" slim variant="link">
                   Detalles
                </x-buttons.button>
             </x-table.td>
@@ -79,8 +79,7 @@
 
    <script type="module">
       $(document).on('click', 'button[data-entrada]', function() {
-         ApiRequest.get('/api/v1/evento/entrada/' + this.dataset.entrada, {
-            key: 'detalle-entrada',
+         ApiRequest.get('/api/v1/evento/' + this.dataset.evento + '/entrada/' + this.dataset.entrada, {
             trigger: this,
             success(res) {
                $('#modales').html(res.entrada);

@@ -12,7 +12,7 @@ class ApiEventoReserva extends Controller
 {
 
     // SHOW
-    public function show(ReservaEvento $reserva)
+    public function show(Evento $evento, ReservaEvento $reserva)
     {
         abort_if(!$reserva, 404, 'No se ha encontrado reserva');
 
@@ -22,7 +22,7 @@ class ApiEventoReserva extends Controller
     }
 
     // store
-    public function store(Evento $evento, Request $request)
+    public function store(Request $request, Evento $evento)
     {
        $val = $request->validate([
             'cliente' => ['required', 'array'],
