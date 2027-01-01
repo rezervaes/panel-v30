@@ -1,4 +1,4 @@
-<x-drawers.drawer anchura="md" description="Registra un nuevo evento." id="modal_crear_reserva" title="Crear reserva">
+<x-drawers.drawer anchura="md" description="Registra una reserva de entradas para un cliente." id="modal_crear_reserva" title="Crear reserva">
    <form select-entrada action="{{ route('api.evento.reserva.store', ['evento' => $evento->uuid]) }}" class="grid grid-cols-1 gap-4 lg:grid-cols-2" id="crear_reserva" method="POST" enctype="multipart/form-data">
       @csrf
 

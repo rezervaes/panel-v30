@@ -5,13 +5,12 @@
 
       <x-forms.input :value="$pago->referencia" placeholder="REF 01, Pago adelantado..." label="Referencia" name="referencia" rows="lg:2 df:1" size="sm" helper="Para identificar correctamente el motivo del pago." />
 
-      <x-forms.amount-picker disabled :value="$pago->monto" placeholder="10,00" type="number" value="10.00" min="0" step="0.01" label="Monto" rows="lg:2 df:1" name="monto" size="sm" />
+      <x-forms.amount-picker disabled :value="$pago->monto" placeholder="10,00" type="number" min="0" step="0.01" label="Monto" rows="lg:2 df:1" name="monto" size="sm" />
 
       {{-- Campos cliente --}}
-
       <x-forms.input :value="$pago->cliente['nombre']" placeholder="Daniel" label="Nombre" name="cliente[nombre]" rows="lg:1 df:1" size="sm" />
       <x-forms.input :value="$pago->cliente['apellido']" placeholder="Gonzalez" label="Apellido" name="cliente[apellido]" rows="lg:1 df:1" size="sm" />
-      <x-forms.input disabled :value="$pago->cliente['email']" helper="Enviaremos un enlace de pago a este correo electrónico." placeholder="correo@ejemplo.com" label="Correo electrónico" name="cliente[email]" rows="lg:2 df:1" size="sm" />
+      <x-forms.input disabled :value="$pago->cliente['email']" label="Correo electrónico" name="cliente[email]" rows="lg:2 df:1" size="sm" />
 
       <x-forms.clipboard :value="$pago->checkout['url']" label="URL del pago" rows="lg:2 df:1" size="sm" />
    </form>

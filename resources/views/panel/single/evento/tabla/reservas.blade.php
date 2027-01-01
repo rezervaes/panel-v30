@@ -45,7 +45,7 @@
          </tr>
          @empty
             <tr>
-               <x-table.td class="px-5 py-3 font-medium">No hay ningun evento registrado.</x-table.td>
+               <x-table.td class="px-5 py-3 font-medium">No hay ninguna reserva registrada.</x-table.td>
             </tr>
          @endforelse
       </tbody>

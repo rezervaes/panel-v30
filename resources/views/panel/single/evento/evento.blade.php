@@ -45,7 +45,7 @@
       </x-cardhero>
    </section>
 
-   {{-- Sección entradas --}}
+   {{-- Sección reservas --}}
    <section class="overflow-x-auto">
       <x-cardhero titulo="Reservas" descripcion="lista de reservas">
          <x-slot:botones>
