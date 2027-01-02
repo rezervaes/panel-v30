@@ -55,6 +55,7 @@ return new class extends Migration
             $table->json('cliente');
             $table->json('pedido');
             $table->boolean('validado')->default(false);
+            $table->boolean('estado')->default(false);
             #
             $table->timestamps();
         });

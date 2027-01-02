@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'cliente',
     'pedido',
     'validado',
+    'estado',
 ])]
 
 class ReservaEvento extends Model
@@ -27,6 +28,7 @@ class ReservaEvento extends Model
             'cliente' => 'array',
             'pedido' => 'array',
             'visible' => 'boolean',
+            'estado' => 'boolean',
         ];
     }
 

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('usuario_id')->constrained('users');
             #
             $table->string('nombre');
+            $table->string('slug');
             $table->string('direccion');
             $table->string('c_postal');
             $table->string('ciudad');

@@ -1,7 +1,8 @@
 @extends('asset.template.panel')
 
 @php
-   $avatar = Auth::user()->avatar ? Storage::disk('s3')->url(Auth::user()->avatar) : null;
+   $avatar = Auth::user()->avatar ? Storage::url(Auth::user()->avatar) : 'media/logo/logo.png';
+
 @endphp
 
 @section('contenido')
@@ -14,17 +15,12 @@
          </h6>
 
          <form id="act_usuario" action="{{ route('auth.act.usuario') }}">
-            <div class="grid lg:grid-cols-2 grid-cols-1 gap-4">
-               <x-forms.input rows="lg:1 df:1" name="nombre" label="Nombre" value="{{ Auth::user()->nombre }}" />
-               <x-forms.input rows="lg:1 df:1" name="apellido" label="Apellido" value="{{ Auth::user()->apellido }}" />
-               <x-forms.input disabled rows="lg:2 df:1" name="email" label="Correo electrónico" value="{{ Auth::user()->email }}" />
+            <div class="grid lg:grid-cols-3 grid-cols-1 gap-4">
+               <x-forms.input size="sm" rows="lg:1 df:1" name="nombre" label="Nombre" value="{{ Auth::user()->nombre }}" />
+               <x-forms.input size="sm" rows="lg:1 df:1" name="apellido" label="Apellido" value="{{ Auth::user()->apellido }}" />
+               <x-forms.input size="sm" disabled rows="lg:1 df:1" name="email" label="Correo electrónico" value="{{ Auth::user()->email }}" />
 
-               <x-forms.avatar-input
-                  name="avatar"
-                  label="Avatar"
-                  size="sm"
-                  preview="{{ $avatar }}"
-                  :max-size="2" />
+               <x-forms.avatar-input name="avatar" label="Avatar" size="sm" preview="{{ $avatar }}" rows="lg:3 df:1" />
 
                <div class="col-span-full">
                   <x-buttons.button type="submit" class="mt-5 w-full max-w-[90px]" size="sm" color="primary">
@@ -43,9 +39,9 @@
 
          <form method="post" id="act_pass" action="{{ route('auth.act.pass') }}">
             <div class="grid lg:grid-cols-2 grid-cols-1 gap-4">
-               <x-forms.input rows="lg:2 df:1" type="password" name="old-password" label="Contraseña actual" />
-               <x-forms.strong-password rows="lg:2 df:1" type="password" name="password" label="Nueva contraseña" placeholder="" />
-               <x-forms.input rows="lg:2 df:1" type="password" name="password_confirmation" label="Correo electrónico" />
+               <x-forms.input size="sm" rows="lg:1 df:1" type="password" name="old-password" label="Contraseña actual" />
+               <x-forms.strong-password size="sm" rows="lg:1 df:1" type="password" name="password" label="Nueva contraseña" placeholder="" />
+               <x-forms.input size="sm" rows="lg:2 df:1" type="password" name="password_confirmation" label="Nueva contraseña" />
 
                <div class="col-span-full">
                   <x-buttons.button type="submit" class="mt-5" size="sm" color="primary">
@@ -61,7 +57,7 @@
          <form method="post" id="cerrar_sesion" action="{{ route('auth.logout') }}">
             <div class="grid lg:grid-cols-2 grid-cols-1 gap-4">
                <div class="col-span-full">
-                  <x-buttons.button type="submit" class="mt-5" size="sm" color="red">
+                  <x-buttons.button type="submit" class="mt-5" size="sm" variant="link" slim color="red">
                      Cerrar sesión
                   </x-buttons.button>
                </div>

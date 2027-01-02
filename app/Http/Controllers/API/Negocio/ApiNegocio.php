@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ApiNegocio extends Controller
 {
@@ -24,7 +25,18 @@ class ApiNegocio extends Controller
     public function store(NegocioRequest $request): JsonResponse
     {
         $negocio = DB::transaction(function () use ($request) {
-            $negocio = $request->user()->negocios()->create($request->safe()->except('horarios'));
+            $datos = $request->safe()->except('horarios');
+            $base = Str::slug($datos['nombre']);
+            $base = $base === '' ? 'negocio' : $base;
+            $slug = substr($base, 0, 255);
+
+            for ($i = 2; Negocio::where('slug', $slug)->exists(); $i++) {
+                $sufijo = '-' . $i;
+                $slug = substr($base, 0, 255 - strlen($sufijo)) . $sufijo;
+            }
+
+            $datos['slug'] = $slug;
+            $negocio = $request->user()->negocios()->create($datos);
             $negocio->horarios()->createMany($request->validated('horarios', []));
             $negocio->configuracionesComision()->create(['usuario_id' => $request->user()->id]);
 

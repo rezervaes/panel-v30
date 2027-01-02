@@ -86,7 +86,7 @@ class AuthController extends Controller
                 ->cover(400, 400)
                 ->toWebp()
                 ->quality(80)
-                ->storePublicly('avatars', 's3');
+                ->storePublicly('avatars');
         } else {
             unset($validacion['avatar']);
         }

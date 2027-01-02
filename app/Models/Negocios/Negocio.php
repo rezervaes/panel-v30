@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable([
     'usuario_id',
     'nombre',
+    'slug',
     'direccion',
     'c_postal',
     'ciudad',
